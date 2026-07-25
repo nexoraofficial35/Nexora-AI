@@ -1,0 +1,1 @@
+# Nexora AI                                     Welcome to Nexora AI.                              Our mission is to build intelligent AI products that help millions of people around the world.        Founded in 2026

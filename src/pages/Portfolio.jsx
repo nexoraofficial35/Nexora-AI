@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import "../styles/Portfolio.css";
+import "../styles/portfolio.css";
 
 import chatbot from "../assets/projects/ai-chatbot.png";
 import vision from "../assets/projects/computer-vision.png";

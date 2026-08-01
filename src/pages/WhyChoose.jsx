@@ -4,46 +4,100 @@ FaShieldAlt,
 FaBolt,
 FaUsers,
 FaHeadset,
+FaArrowRight,
 } from "react-icons/fa";
+import { motion } from "motion/react";
+
+const features = [
+{
+icon: <FaBolt />,
+title: "Fast Delivery",
+description:
+"Projects delivered quickly without compromising quality.",
+},
+{
+icon: <FaShieldAlt />,
+title: "Secure Solutions",
+description:
+"Your business data is always protected using industry best practices.",
+},
+{
+icon: <FaUsers />,
+title: "Expert Team",
+description:
+"Experienced AI engineers building scalable intelligent solutions.",
+},
+{
+icon: <FaHeadset />,
+title: "24/7 Support",
+description:
+"Continuous technical support whenever you need assistance.",
+},
+];
 
 function WhyChoose() {
 return (
-<section className="why" data-aos="fade-up">
+<section className="why" id="why">
 
-<span>WHY CHOOSE US</span>
+<motion.div
+className="why-header"
+initial={{ opacity: 0, y: 40 }}
+whileInView={{ opacity: 1, y: 0 }}
+viewport={{ once: true }}
+transition={{ duration: 0.7 }}
+>
 
-<h2>Why Businesses Choose Nexora AI</h2>
+<span className="section-tag">
+WHY CHOOSE US
+</span>
+
+<h2>
+Why Businesses Choose Nexora AI
+</h2>
 
 <p className="why-text">
-We combine innovation, speed, and expertise to deliver AI solutions
-that help companies grow faster.
+We combine innovation, speed, security and expertise to build
+intelligent AI solutions that help businesses grow faster.
 </p>
+
+</motion.div>
 
 <div className="why-grid">
 
-<div className="why-card">
-<FaBolt className="why-icon" />
-<h3>Fast Delivery</h3>
-<p>Projects delivered quickly without compromising quality.</p>
+{features.map((item, index) => (
+
+<motion.div
+key={index}
+className="why-card"
+initial={{ opacity: 0, y: 60 }}
+whileInView={{ opacity: 1, y: 0 }}
+viewport={{ once: true }}
+transition={{
+duration: 0.5,
+delay: index * 0.15,
+}}
+whileHover={{
+y: -12,
+scale: 1.03,
+}}
+>
+
+<div className="why-icon">
+{item.icon}
 </div>
 
-<div className="why-card">
-<FaShieldAlt className="why-icon" />
-<h3>Secure Solutions</h3>
-<p>Your business data is always protected using best practices.</p>
-</div>
+<h3>{item.title}</h3>
 
-<div className="why-card">
-<FaUsers className="why-icon" />
-<h3>Expert Team</h3>
-<p>Experienced developers specialized in AI technologies.</p>
-</div>
+<p>{item.description}</p>
 
-<div className="why-card">
-<FaHeadset className="why-icon" />
-<h3>24/7 Support</h3>
-<p>Continuous support for all clients after project delivery.</p>
-</div>
+<button className="why-btn">
+Learn More
+<FaArrowRight />
+</button>
+
+</motion.div>
+
+))}
 
 </div>
 

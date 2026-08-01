@@ -7,6 +7,8 @@ FaChartLine,
 FaBrain,
 FaCloud,
 FaBolt,
+FaArrowRight,
+
 } from "react-icons/fa";
 
 const services = [
@@ -59,21 +61,28 @@ whileInView={{ opacity: 1, y: 0 }}
 viewport={{ once: true }}
 transition={{ duration: 0.6 }}
 >
-<span>OUR SERVICES</span>
+<span className="section-tag">
+OUR SERVICES
+</span>
 
-<h2>AI Solutions We Provide</h2>
+<h2>
+AI Solutions We Provide
+</h2>
 
 <p>
 We help businesses embrace the future through innovative
 Artificial Intelligence solutions designed for growth.
 </p>
+
 </motion.div>
 
 <div className="services-grid">
+
 {services.map((service, index) => (
+
 <motion.div
-className="service-card"
 key={index}
+className="service-card"
 initial={{ opacity: 0, y: 60 }}
 whileInView={{ opacity: 1, y: 0 }}
 viewport={{ once: true }}
@@ -81,8 +90,12 @@ transition={{
 duration: 0.5,
 delay: index * 0.1,
 }}
-whileHover={{ y: -10 }}
+whileHover={{
+y: -12,
+scale: 1.03,
+}}
 >
+
 <div className="service-icon">
 {service.icon}
 </div>
@@ -90,8 +103,16 @@ whileHover={{ y: -10 }}
 <h3>{service.title}</h3>
 
 <p>{service.description}</p>
+
+<button className="service-btn">
+Learn More
+<FaArrowRight />
+</button>
+
 </motion.div>
+
 ))}
+
 </div>
 
 </section>

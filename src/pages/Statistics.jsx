@@ -1,5 +1,4 @@
-import { motion } from "motion/react";
-import CountUp from "react-countup";
+import { motion } from "framer-motion";
 import {
 FaProjectDiagram,
 FaSmile,
@@ -12,26 +11,23 @@ import "../styles/Statistics.css";
 const stats = [
 {
 icon: <FaProjectDiagram />,
-number: 150,
-suffix: "+",
+number: "150+",
 title: "Projects Completed",
 },
 {
 icon: <FaSmile />,
-number: 98,
-suffix: "%",
+number: "98%",
 title: "Client Satisfaction",
 },
 {
 icon: <FaHeadset />,
-number: 24,
-suffix: "/7",
+number: "24/7",
 title: "Support Available",
 },
 {
 icon: <FaRobot />,
-number: 12,
-suffix: "+",
+number: "12+",
+
 title: "AI Experts",
 },
 ];
@@ -40,7 +36,9 @@ function Statistics() {
 return (
 <section className="statistics" id="statistics">
 
-<div className="statistics-container">
+<div className="statistics-
+container">
+
 
 <motion.div
 className="statistics-header"
@@ -80,7 +78,8 @@ delay: index * 0.15,
 }}
 viewport={{ once: true }}
 whileHover={{
-y: -10,
+y: -12,
+scale: 1.03,
 }}
 >
 
@@ -88,17 +87,10 @@ y: -10,
 {item.icon}
 </div>
 
-<h3>
-<CountUp
-end={item.number}
-duration={3}
-/>
-{item.suffix}
-</h3>
+<h3>{item.number}</h3>
 
-<p>
-{item.title}
-</p>
+<p>{item.title}</p>
+
 </motion.div>
 
 ))}

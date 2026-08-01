@@ -1,12 +1,19 @@
 import { motion } from "motion/react";
 import "../styles/portfolio.css";
 
+import {
+FaArrowRight,
+FaExternalLinkAlt,
+FaGithub,
+} from "react-icons/fa";
+
 import chatbot from "../assets/projects/ai-chatbot.png";
 import vision from "../assets/projects/computer-vision.png";
 import healthcare from "../assets/projects/healthcare-ai.png";
 import finance from "../assets/projects/finance-ai.png";
 import automation from "../assets/projects/smart-automation.png";
 import marketing from "../assets/projects/marketing-ai.png";
+
 
 const projects = [
 {
@@ -56,7 +63,9 @@ tech: ["Analytics", "AI", "Marketing"],
 function Portfolio() {
 return (
 <section className="portfolio" id="portfolio">
-<div className="portfolio-container">
+
+<div className="portfolio-
+container">
 
 <motion.div
 className="portfolio-header"
@@ -65,6 +74,7 @@ whileInView={{ opacity: 1, y: 0 }}
 transition={{ duration: 0.8 }}
 viewport={{ once: true }}
 >
+
 <span className="section-tag">
 OUR PROJECTS
 </span>
@@ -78,6 +88,7 @@ Discover some of our cutting-edge artificial intelligence projects
 that help businesses automate processes, improve customer
 experience, and accelerate digital transformation.
 </p>
+
 </motion.div>
 
 <div className="portfolio-grid">
@@ -95,7 +106,8 @@ delay: index * 0.12,
 }}
 viewport={{ once: true }}
 whileHover={{
-y: -10,
+y: -12,
+scale: 1.02,
 }}
 >
 
@@ -106,17 +118,25 @@ src={project.image}
 alt={project.title}
 />
 
+<div className="portfolio-overlay">
+
+<button>
+<FaExternalLinkAlt />
+</button>
+
+<button>
+<FaGithub />
+</button>
+
+</div>
+
 </div>
 
 <div className="portfolio-content">
 
-<h3>
-{project.title}
-</h3>
+<h3>{project.title}</h3>
 
-<p>
-{project.description}
-</p>
+<p>{project.description}</p>
 
 <div className="portfolio-tech">
 
@@ -131,7 +151,11 @@ alt={project.title}
 </div>
 
 <button className="portfolio-button">
-View Project →
+
+View Project
+
+<FaArrowRight />
+
 </button>
 
 </div>
@@ -139,9 +163,11 @@ View Project →
 </motion.div>
 
 ))}
+
 </div>
 
 </div>
+
 </section>
 );
 }
